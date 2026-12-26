@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=YunoHost (systemctl shim)
+Comment=Install on first use and start YunoHost without systemd
+Exec=/opt/ynh-shim/start-ynh-autostart.sh
+Terminal=false
+Hidden=false
+X-GNOME-Autostart-enabled=true
