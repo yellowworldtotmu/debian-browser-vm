@@ -18,11 +18,11 @@ stable.
 
 Open the repository on GitHub and choose **Code > Codespaces > Create
 codespace on main**. The dev container is built from the same `Dockerfile`.
-On start, `.devcontainer/start-public-tunnel.sh`:
 
-1. starts the XFCE desktop on port `10000`,
-2. opens a Cloudflare quick tunnel to that port, and
-3. writes the public `https://*.trycloudflare.com` URL to `public-url.txt`.
+The container starts the XFCE desktop on port `10000` and a Cloudflare quick
+tunnel (`ENABLE_TUNNEL=1`). `.devcontainer/publish-url.sh` writes the public
+`https://*.trycloudflare.com` URL to `public-url.txt` and a startup report to
+`codespace-status.txt`.
 
 The root page of the tunnel redirects to the desktop and connects
 automatically. The tunnel URL changes when the Codespace restarts. Free
@@ -49,6 +49,6 @@ provides the supported Debian 12 base but does not run the YunoHost services.
 On a real Debian 12 server, the install command is:
 
 ```bash
-sudo apt update && sudo apt install -y curl
+sudo apt-get update && sudo apt-get install -y curl
 curl https://install.yunohost.org | sudo bash
 ```

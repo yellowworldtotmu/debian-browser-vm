@@ -5,9 +5,11 @@
     "context": ".."
   },
   "remoteUser": "root",
+  "overrideCommand": false,
   "containerEnv": {
     "PORT": "10000",
-    "SCREEN_GEOMETRY": "1366x768"
+    "SCREEN_GEOMETRY": "1366x768",
+    "ENABLE_TUNNEL": "1"
   },
   "forwardPorts": [10000],
   "portsAttributes": {
@@ -16,7 +18,7 @@
       "onAutoForward": "notify"
     }
   },
-  "postStartCommand": "bash .devcontainer/start-public-tunnel.sh",
+  "postStartCommand": "bash .devcontainer/publish-url.sh",
   "hostRequirements": {
     "cpus": 2,
     "memory": "4gb",
