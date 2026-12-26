@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e15"/>
+      <stop offset="0.55" stop-color="#141018"/>
+      <stop offset="1" stop-color="#2a0711"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="52%">
+      <stop offset="0" stop-color="#d70a53" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#7d0a35" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2f77"/>
+      <stop offset="1" stop-color="#7a0030"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <rect width="1440" height="900" fill="url(#grid)"/>
+  <rect width="1440" height="900" fill="url(#glow)"/>
+
+  <!-- Abstract Debian-red rings -->
+  <circle cx="720" cy="380" r="290" fill="none" stroke="url(#ring)" stroke-opacity="0.16" stroke-width="46"/>
+  <circle cx="720" cy="380" r="216" fill="none" stroke="#ff5b8f" stroke-opacity="0.24" stroke-width="2"/>
+  <circle cx="720" cy="380" r="362" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <path d="M 478 246 A 290 290 0 0 1 962 246" fill="none" stroke="#ff3b80" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wordmark -->
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#f6f4f6">
+    <text x="720" y="360" font-size="110" font-weight="700" letter-spacing="-4">Debian 12</text>
+    <text x="720" y="422" font-size="25" font-weight="700" letter-spacing="10" fill="#ff6b9a">BOOKWORM</text>
+    <text x="720" y="476" font-size="22" fill="#c8cad3">Browser VM  ·  YunoHost-ready base</text>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="DejaVu Sans, sans-serif" fill="#8e919d" font-size="15">
+    <text x="72" y="842">Official debian:bookworm image</text>
+    <text x="1368" y="842" text-anchor="end">XFCE  ·  TigerVNC  ·  noVNC</text>
+  </g>
+  <rect x="72" y="814" width="1296" height="1" fill="#ffffff" fill-opacity="0.08"/>
+</svg>
