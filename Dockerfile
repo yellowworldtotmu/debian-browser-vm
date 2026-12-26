@@ -73,9 +73,18 @@ COPY set-wallpaper.sh /usr/local/bin/set-wallpaper
 COPY autostart/debian-vm-wallpaper.desktop /etc/xdg/autostart/debian-vm-wallpaper.desktop
 COPY entrypoint.sh /usr/local/bin/start-desktop
 
+# YunoHost 12 helper scripts. The container has no systemd, so the official
+# installer and the post-install step run on first boot through the shim.
+COPY yunohost/ /opt/ynh-shim/
+COPY yunohost/yunohost-shim.desktop /etc/xdg/autostart/yunohost-shim.desktop
+
 RUN chmod 755 /usr/local/bin/start-desktop /usr/local/bin/set-wallpaper \
+    && chmod 755 /opt/ynh-shim/*.sh \
+    && if [ -f /opt/ynh-shim/systemctl-shim.py ]; then chmod 755 /opt/ynh-shim/systemctl-shim.py; fi \
     && chmod 644 /root/Desktop/YunoHost-Notes.txt \
         /etc/xdg/autostart/debian-vm-wallpaper.desktop \
+        /etc/xdg/autostart/yunohost-shim.desktop \
+        /opt/ynh-shim/yunohost-shim.desktop \
         /root/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml \
         /root/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml
 

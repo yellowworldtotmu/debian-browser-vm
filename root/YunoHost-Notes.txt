@@ -4,28 +4,51 @@ Debian 12 "Bookworm" Browser VM
 This desktop is built from the official debian:bookworm Docker image.
 Debian 12 (Bookworm) is the Debian release supported by YunoHost stable.
 
-About YunoHost
---------------
-A YunoHost server needs a real Debian 12 machine with systemd as PID 1,
-root access, a public IP address or domain name, at least 512 MB RAM,
-and at least 16 GB of disk.
 
-On a suitable Debian 12 server, install YunoHost with:
+YunoHost in this VM
+-------------------
+
+YunoHost 12 is installed inside this VM. This container does not run
+systemd, so a small systemctl shim starts and checks its services.
+
+Open YunoHost from Firefox ESR inside this desktop:
+
+    https://yunohost.local/
+
+First visit: accept the self-signed certificate warning.
+
+Admin page:
+
+    https://yunohost.local/yunohost/admin/
+    User:     ynhadmin
+    Password: Ynh!Sandbox2026
+
+YunoHost postinstall sets yunohost.local as the main domain and creates
+this admin account. The first boot can take several minutes while the
+official YunoHost installer and postinstall run.
+
+
+Only part of YunoHost runs
+--------------------------
+
+The shim starts NGINX, LDAP (slapd and nslcd), the YunoHost API and the
+SSO portal. Mail, DNS, firewall and other systemd services do not run in
+this container. Do not use this sandbox as a public server or store
+private data in it.
+
+On a real Debian 12 server with systemd, install YunoHost with:
 
     sudo apt update && sudo apt install -y curl
     curl https://install.yunohost.org | sudo bash
 
 Then open https://YOUR-SERVER-IP and finish the web setup.
 
-About this browser sandbox
---------------------------
-This container is for using and exploring Debian in a browser. It does not
-run systemd, so it is not a full YunoHost server. Files and installed
-packages are lost when Render restarts or spins down the free service.
 
 Useful commands
 ---------------
-    cat /etc/debian_version     # Debian release
-    uname -a                    # kernel version
-    sudo apt update             # refresh package lists
-    firefox-esr                 # open the web browser
+
+    cat /tmp/debian-vm/yunohost-status.txt   # YunoHost service status
+    cat /etc/debian_version                  # Debian release
+    uname -a                                 # kernel version
+    sudo apt update                          # refresh package lists
+    firefox-esr                              # open the web browser
