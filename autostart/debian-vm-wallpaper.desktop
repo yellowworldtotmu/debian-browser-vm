@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Debian VM wallpaper
+Comment=Apply the Debian browser VM wallpaper
+Exec=/usr/local/bin/set-wallpaper
+Icon=preferences-desktop-wallpaper
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
