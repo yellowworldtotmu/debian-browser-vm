@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: debian-browser-vm
+    runtime: docker
+    plan: free
+    region: frankfurt
+    repo: https://github.com/yellowworldtotmu/debian-browser-vm
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /vnc.html
+    envVars:
+      - key: SCREEN_GEOMETRY
+        value: 1366x768
