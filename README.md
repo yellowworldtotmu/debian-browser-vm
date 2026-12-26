@@ -9,25 +9,28 @@ stable.
 
 - Official `debian:bookworm` base image
 - XFCE desktop, terminal, Thunar file manager, mousepad, and Firefox ESR
-- TigerVNC virtual display (`:1`, 1366x768 by default)
-- noVNC web client served by websockify on Render's `$PORT` (default `10000`)
+- TigerVNC virtual display (`:1`, 1366×768 by default)
+- noVNC web client served by websockify on port `10000`
 - A Debian desktop note explaining how YunoHost is installed on a full
   Debian 12 server
 
-## Deploy on Render
+## Run in GitHub Codespaces
 
-The repo includes [`render.yaml`](render.yaml). Create a **Web Service** from
-this repo with:
+Open the repository on GitHub and choose **Code > Codespaces > Create
+codespace on main**. The dev container is built from the same `Dockerfile`.
+On start, `.devcontainer/start-public-tunnel.sh`:
 
-- Runtime: **Docker**
-- Plan: **Free**
-- Region: **Frankfurt**
-- Health check path: `/vnc.html`
+1. starts the XFCE desktop on port `10000`,
+2. opens a Cloudflare quick tunnel to that port, and
+3. writes the public `https://*.trycloudflare.com` URL to `public-url.txt`.
 
-The root page redirects to the desktop and connects automatically. On the
-free plan the service sleeps after 15 minutes without traffic, takes about a
-minute to wake, and uses an ephemeral filesystem. The container is public and
-has no login screen, so do not store private data in it.
+The root page of the tunnel redirects to the desktop and connects
+automatically. The tunnel URL changes when the Codespace restarts. Free
+Codespaces stop after their idle timeout. The container is public and has no
+login screen, so do not store private data in it.
+
+The repo also includes [`render.yaml`](render.yaml) for Render, but Render
+requires billing information to create new services.
 
 ## Run locally
 
@@ -41,7 +44,7 @@ Open <http://localhost:10000>.
 ## YunoHost
 
 YunoHost itself needs systemd as PID 1, root access, a public server, and a
-domain name. This container is an unprivileged Render web service, so it
+domain name. This container is an unprivileged cloud dev container, so it
 provides the supported Debian 12 base but does not run the YunoHost services.
 On a real Debian 12 server, the install command is:
 

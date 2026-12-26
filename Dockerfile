@@ -50,6 +50,12 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
+# Cloudflare quick tunnel client, used by the Codespaces launch hook.
+RUN curl -fsSL -o /usr/local/bin/cloudflared \
+        https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+    && chmod 755 /usr/local/bin/cloudflared \
+    && /usr/local/bin/cloudflared --version
+
 # Desktops need some directories and preseeded XFCE settings.
 RUN mkdir -p /root/Desktop \
         /root/.config/xfce4/xfconf/xfce-perchannel-xml \

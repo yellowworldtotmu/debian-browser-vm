@@ -1,0 +1,25 @@
+{
+  "name": "Debian 12 Browser VM",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "root",
+  "containerEnv": {
+    "PORT": "10000",
+    "SCREEN_GEOMETRY": "1366x768"
+  },
+  "forwardPorts": [10000],
+  "portsAttributes": {
+    "10000": {
+      "label": "Debian 12 Desktop",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start-public-tunnel.sh",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb",
+    "storage": "16gb"
+  }
+}
